@@ -1,0 +1,306 @@
+Problem 1 :
+a) Leaf Nodes
+
+Leaf nodes are those with no children.
+
+Answer:
+Dev1, Dev2, HR
+
+b) Height of the Tree
+
+Height is the number of edges in the longest path from root to a leaf.
+
+Longest path: CEO → CTO → Dev Lead → Dev1
+Number of edges = 3
+
+Answer: 3
+
+c) Depth of “Dev Lead”
+
+Depth is the number of edges from root to the node.
+
+Path: CEO → CTO → Dev Lead
+Number of edges = 2
+
+Answer: 2
+
+d) Ancestors of “Dev1”
+
+Ancestors are all nodes from root to the parent of the node.
+
+Path: CEO → CTO → Dev Lead → Dev1
+
+Answer:
+CEO, CTO, Dev Lead
+
+e) Degree of CTO Node
+
+Degree is the number of children of a node.
+
+CTO has two children: Dev Lead and HR
+
+Answer: 2
+
+Problem 2 :
+a) Listing files in alphabetical order (BST case)
+
+If the structure were a Binary Search Tree, then:
+
+Inorder traversal (Left → Root → Right) gives sorted order.
+
+Answer: Inorder Traversal
+
+b) Calculating total size of a directory
+
+To compute total size, you must process all children before combining results at the parent.
+
+This is best done using Postorder traversal (Left → Right → Root)
+
+Answer: Postorder Traversal
+
+c) Creating a backup (copy entire structure)
+
+For copying, you process the parent first, then recursively copy children.
+
+This matches Preorder traversal (Root → Left → Right)
+
+Answer: Preorder Traversal
+
+d) Traversals of the given tree
+
+Assuming left child is visited before right child.
+
+Preorder (Root → Left → Right)
+root, home, user, config, docs, var, log
+Inorder (Left → Root → Right)
+config, user, home, docs, root, var, log
+Postorder (Left → Right → Root)
+config, user, docs, home, log, var, root
+e) Why postorder is used for safe deletion
+
+In a directory structure:
+
+A directory cannot be deleted before its contents.
+Postorder traversal ensures:
+First delete all files/subdirectories (children)
+Then delete the parent directory
+
+Example order:
+
+config → user → docs → home → log → var → root
+
+Problem 3 :
+a) Resulting BST after insertions
+
+Insert in order: 50, 30, 70, 20, 40, 60, 80, 10, 25
+b) Sequence of comparisons for searching ISBN 25
+
+Search path:
+
+Compare with 50 → 25 < 50 → go left
+Compare with 30 → 25 < 30 → go left
+Compare with 20 → 25 > 20 → go right
+Compare with 25 → found
+
+Answer (sequence):
+50 → 30 → 20 → 25
+
+c) Inorder traversal (Left → Root → Right)
+
+Traversal result:
+
+10, 20, 25, 30, 40, 50, 60, 70, 80
+
+This is in sorted order, which verifies it is a correct BST.
+
+d) Validity of given tree
+
+Given tree:
+
+        50
+       /  \
+     30    70
+    /  \  /  \
+  20  65 60  80
+
+Check BST property:
+
+All nodes in left subtree of 50 must be < 50
+Node 65 is in left subtree but 65 > 50
+
+Violation occurs.
+
+Answer:
+Not a valid BST because 65 violates the BST rule.
+
+e) Height comparison
+Height of this BST
+
+Longest path:
+50 → 30 → 20 → 10
+
+Edges = 3
+
+Height = 3
+
+Height of completely skewed BST (like a linked list)
+
+For 9 nodes:
+
+Each node has only one child
+Height = number of edges = 8
+
+Problem 4 :
+a) Delete node 10 (node with two children)
+
+Rule: Replace with inorder successor (smallest in right subtree)
+
+Steps:
+
+Node to delete = 10
+Right subtree of 10 → node 12 (smallest)
+Replace 10 with 12
+Delete original 12 node
+
+Result:
+
+        15
+       /  \
+     12    20
+    /      / \
+   8      17 25
+b) Insert roll number 14
+
+Steps:
+
+14 < 15 → go left (12)
+14 > 12 → go right → insert here
+
+Result:
+
+        15
+       /  \
+     12    20
+    /  \   / \
+   8   14 17 25
+c) Insert roll number 9
+
+Steps:
+
+9 < 15 → go left (12)
+9 < 12 → go left (8)
+9 > 8 → insert as right child
+
+Result:
+
+        15
+       /  \
+     12    20
+    /  \   / \
+   8   14 17 25
+    \
+     9
+d) Finding roll numbers between 10 and 20
+
+Most efficient traversal: Inorder traversal
+
+Reason:
+
+Inorder traversal of BST gives sorted order
+You can stop early or skip unnecessary branches
+Efficient range query (only visit relevant nodes)
+
+Answer: Inorder traversal, because it processes elements in sorted order and avoids unnecessary checks.
+
+e) Time complexity of searching roll number 25
+Best Case
+Element found at root (not here, but theoretical case)
+Time: O(1)
+Worst Case
+Skewed tree (like linked list)
+Time: O(n)
+
+Problem 5 :
+a) Postorder Traversal (Left → Right → Root)
+
+Traversal:
+
+Left subtree (+): 3, 5, +
+Right subtree (−): 8, 2, −
+Root: ×
+
+Result:
+
+3 5 + 8 2 - ×
+
+Explanation:
+This is postfix notation (Reverse Polish Notation) where operators come after operands.
+So, (3 + 5) × (8 - 2) becomes 3 5 + 8 2 - ×.
+
+b) Inorder Traversal (Left → Root → Right)
+
+Traversal:
+
+Left: 3 + 5
+Root: ×
+Right: 8 − 2
+
+Without parentheses:
+
+3 + 5 × 8 - 2
+
+Adding parentheses (based on tree structure):
+
+(3 + 5) × (8 - 2)
+
+This gives the original infix expression.
+
+c) Preorder Traversal (Root → Left → Right)
+
+Traversal:
+
+Root: ×
+Left subtree: + 3 5
+Right subtree: − 8 2
+
+Result:
+
+× + 3 5 - 8 2
+
+Explanation:
+This is prefix notation, where operators come before operands.
+
+d) Evaluation using Postorder (Stack Algorithm)
+
+Postorder expression:
+
+3 5 + 8 2 - ×
+
+Algorithm:
+
+Create an empty stack
+Scan expression left to right
+If operand → push to stack
+If operator →
+Pop two elements
+Apply operator
+Push result back
+
+Steps:
+
+Push 3 → [3]
+Push 5 → [3, 5]
+→ pop 5, 3 → 3+5=8 → push → [8]
+Push 8 → [8, 8]
+Push 2 → [8, 8, 2]
+− → pop 2, 8 → 8−2=6 → push → [8, 6]
+× → pop 6, 8 → 8×6=48 → push → [48]
+
+Final result: 48
+
+e) Expression Tree for: a × b + c / d − e
+Step 1: Operator precedence
+
+Expression:
+
+(a × b) + (c / d) - e 
